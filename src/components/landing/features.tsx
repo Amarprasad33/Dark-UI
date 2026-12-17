@@ -1,83 +1,61 @@
-import React from "react";
 import { FadeIn } from "./fade-in";
-import { Zap, Moon, Layout, Eye, Layers, Code2 } from "lucide-react";
 
-const features = [
+/* Three honest claims, each one checkable in the code. */
+const PRINCIPLES = [
   {
-    icon: Moon,
-    title: "Dark Mode Native",
-    description:
-      "Built from the ground up for dark interfaces. No more inverting colors or fighting default light themes.",
+    title: "Light that means something",
+    body: "Glows, beams and flicker show where focus is, what changed and what is switched on. They aren't just decoration.",
   },
   {
-    icon: Zap,
-    title: "High Performance",
-    description:
-      "Zero runtime overhead styling. Components are optimized for 60fps animations even on mobile devices.",
+    title: "Springs, not timelines",
+    body: "Motion runs on spring physics, so a tab, card or pill can be interrupted mid-flight and still land smoothly.",
   },
   {
-    icon: Layout,
-    title: "Accessible",
-    description:
-      "WCAG 2.1 compliant contrast ratios and keyboard navigation support out of the box.",
-  },
-  {
-    icon: Eye,
-    title: "Premium Aesthetics",
-    description:
-      "Subtle gradients, perfect blurs, and glassmorphism effects designed for modern SaaS products.",
-  },
-  {
-    icon: Layers,
-    title: "Composition Ready",
-    description:
-      "Atomic components that compose beautifully. Build complex dashboards in minutes, not days.",
-  },
-  {
-    icon: Code2,
-    title: "Developer Experience",
-    description:
-      "Fully typed with TypeScript. Comprehensive JSDoc comments and intuitive prop names.",
+    title: "Code you own",
+    body: "Each component is a single file. Add it with the shadcn CLI, then change anything. There's no package to update.",
   },
 ];
 
-export const Features: React.FC = () => {
+export function Features() {
   return (
     <section
-      id="features"
-      className="py-24 px-6 lg:px-12 bg-surfaceHighlight/30 relative border-t border-white/5"
+      aria-labelledby="principles-heading"
+      className="border-t border-white/[0.06] px-4 py-20 sm:px-6 sm:py-28"
     >
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-16 text-center max-w-2xl mx-auto">
-          <FadeIn>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-              Designed for the Dark
-            </h2>
-            <p className="text-muted-foreground text-lg">
-              Dark-UI isn't just a skin. It's a complete design system for
-              building sophisticated, dark-themed web applications.
-            </p>
-          </FadeIn>
-        </div>
+      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <FadeIn>
+          <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+            Principles
+          </p>
+          <h2
+            id="principles-heading"
+            className="mt-2 max-w-[14ch] text-balance text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-zinc-50 sm:text-4xl"
+          >
+            Light is the material.
+          </h2>
+        </FadeIn>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {features.map((feature, idx) => (
-            <FadeIn key={idx} delay={idx * 0.1} className="h-full">
-              <div className="h-full p-8 rounded-2xl bg-surface border border-white/5 hover:border-white/10 hover:bg-white/[0.02] transition-colors group">
-                <div className="w-12 h-12 rounded-lg bg-white/5 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <feature.icon className="w-6 h-6 text-white" />
-                </div>
-                <h3 className="text-xl font-semibold text-white mb-3">
-                  {feature.title}
+        <ol className="divide-y divide-white/[0.06] border-y border-white/[0.06]">
+          {PRINCIPLES.map((item, i) => (
+            <FadeIn
+              key={item.title}
+              as="li"
+              delay={0.06 * i}
+              className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 py-7 sm:grid-cols-[3.5rem_minmax(0,14rem)_minmax(0,1fr)] sm:gap-x-6"
+            >
+                <span className="font-mono text-xs tabular-nums text-zinc-600 sm:pt-0.5">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="text-[15px] font-medium text-zinc-100">
+                  {item.title}
                 </h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  {feature.description}
+                <p className="col-start-2 mt-1.5 text-[15px] leading-relaxed text-zinc-400 sm:col-start-3 sm:mt-0">
+                  {item.body}
                 </p>
-              </div>
             </FadeIn>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
-};
+}

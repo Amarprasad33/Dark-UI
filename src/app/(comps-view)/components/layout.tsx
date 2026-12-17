@@ -1,23 +1,18 @@
-import { AppSidebar } from "@/components/app-sidebar";
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
-import { source } from "@/lib/source";
+import { Navbar } from "@/components/navbar";
+import { Footer } from "@/components/landing/footer";
 
-export default function ComponentsShowLayout({
+export default function ComponentsLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-
-  const pageTree = source.getPageTree();
   return (
-    <SidebarProvider>
-      <AppSidebar items={pageTree.children} />
-      <section className="w-full">
-        <div className="appbar border-b border-zinc-700 py-1 px-4 flex w-full">
-          <SidebarTrigger />
-        </div>
+    <>
+      <Navbar />
+      <main className="flex-1 bg-background text-foreground selection:bg-white/20">
         {children}
-      </section>
-    </SidebarProvider>
+      </main>
+      <Footer />
+    </>
   );
 }
